@@ -1,0 +1,32 @@
+{
+  "namespace": "google-jobs-page",
+  "actor": "johnvc/Google-Jobs-Scraper",
+  "actor_id": "CkLDY9GAQf6QlP6GP",
+  "schema_version": 1,
+  "ttl_days": 1,
+  "hit_event_default": "page_processed",
+  "key_fields": [
+    "q",
+    "location",
+    "gl",
+    "hl",
+    "google_domain",
+    "posted_within",
+    "lrad",
+    "page"
+  ],
+  "key_notes": "The customer's request as the Actor accepts it plus the 1-based delivered page number; never the upstream page token. num_results / max_pagination / max_delay are not in the key. Pages re-walked after a restart are not recorded.",
+  "payload": "{page, jobs: [the page's clean job rows before the Actor adds its per-row metadata]}",
+  "entity_id_format": "<q casefolded, 60 chars>@<location casefolded or ->|<gl or ->#<page>",
+  "exclude_entity_ids": [
+    "software engineer@san francisco, ca|-#1",
+    "software engineer@san francisco, ca|us#1",
+    "software engineer@united states|us#1",
+    "tesla jobs@-|-#1",
+    "remote customer service@-|-#1",
+    "remote software engineer@-|-#1",
+    "nurse@texas|-#1"
+  ],
+  "exclude_reason": "Input prefill, README quickstart and the five task pages (as of 2026-11-24). Free 'try it' traffic repeats them; excluded from hit-rate figures. The primary source costs $0.00015 per page; fresh_cost_usd is the paid backup's rate, which the measurement is about.",
+  "fresh_cost_usd": 0.00725
+}

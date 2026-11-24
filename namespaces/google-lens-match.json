@@ -1,0 +1,25 @@
+{
+  "namespace": "google-lens-match",
+  "actor": "johnvc/google-lens-api",
+  "actor_id": "KXtydhfbdBPC0hU7R",
+  "schema_version": 1,
+  "ttl_days": 7,
+  "hit_event_default": "visual_match_returned (or exact_match_returned / product_match_returned, per search type)",
+  "key_fields": [
+    "image",
+    "type",
+    "q",
+    "country",
+    "hl"
+  ],
+  "key_notes": "image = the URL as given, or sha256:<hex> of uploaded/base64 bytes, or kvs:<store>/<record> for a store record (re-hosted store URLs carry a new signature every run). q only for visual_matches/products. max_results is not in the key: the stored payload holds every row returned.",
+  "payload": "{searchType, rows: [every mapped match row, untrimmed]}",
+  "entity_id_format": "<type>:<image URL without query string | sha256:... | kvs:...>",
+  "exclude_entity_ids": [
+    "visual_matches:https://i.imgur.com/HBrB8p0.png",
+    "exact_matches:https://i.imgur.com/HBrB8p0.png",
+    "products:https://i.imgur.com/HBrB8p0.png"
+  ],
+  "exclude_reason": "Input prefill, README/openapi examples and all seven task pages use this image (as of 2026-11-24). Free 'try it' traffic repeats it; excluded from hit-rate figures.",
+  "fresh_cost_usd": 0.00725
+}
