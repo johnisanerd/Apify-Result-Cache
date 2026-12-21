@@ -1,0 +1,21 @@
+{
+  "namespace": "naver-search-page",
+  "actor": "johnvc/naver-search-api",
+  "actor_id": "j4OJsjSUT8rK1REX6",
+  "schema_version": 1,
+  "ttl_days": 5,
+  "key_fields": [
+    "where",
+    "query",
+    "start"
+  ],
+  "entity_id_format": "<query, first 80 chars>@<where>#<start>",
+  "exclude_entity_ids": [
+    "서울 맛집@nexearch#1",
+    "서울 맛집@web#1",
+    "서울 맛집@news#1",
+    "서울 맛집@image#1",
+    "서울 맛집@video#1"
+  ],
+  "exclude_reason": "Input prefill and task example (as of 2026-12-21). Free 'try it' traffic repeats it; excluded from hit-rate figures. Record-only (RESULT_CACHE_MODE=keys) from beta 0.9.19; proposed serving ages if ever served: news 6 h, nexearch and web 1 day, image and video 5 days."
+}
